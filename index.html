@@ -382,8 +382,8 @@ mark{background:linear-gradient(transparent 62%,rgba(47,111,115,.22) 62%)}
       <label>Phone or email<input name="contact" required autocomplete="email"></label>
       <label>I'm interested in<select name="interest" id="interest"><option>An AI agent for my business</option><option>One-on-one AI training</option><option>AI consulting</option><option>Not sure yet</option></select></label>
       <label>Business &amp; what you need<textarea name="msg" id="msg"></textarea></label>
-      <button class="btn" type="submit">Send to Sam</button>
-      <p style="font-size:13px;color:var(--mute)">This opens your email app with the message ready to send.</p>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0"><button class="btn" type="submit">Send to Sam</button>
+      <p style="font-size:13px;color:var(--mute)">Sam reads every message himself and replies fast.</p>
     </form>
   </div>
 </div></section>
@@ -457,9 +457,7 @@ document.querySelectorAll('[data-pre]').forEach(function(a){a.addEventListener('
 
 document.querySelectorAll('[data-interest]').forEach(function(a){a.addEventListener('click',function(){$('#interest').value=a.dataset.interest})});
 /* form */
-$('#cform').addEventListener('submit',function(e){e.preventDefault();var f=e.target;
- var body='Name: '+f.name.value+'\nContact: '+f.contact.value+'\nInterested in: '+f.interest.value+'\n\n'+f.msg.value;
- location.href='mailto:sam@coreaiagency.com?subject='+encodeURIComponent('Core AI Agency inquiry')+'&body='+encodeURIComponent(body)});
+$('#cform').addEventListener('submit',function(e){e.preventDefault();var f=e.target;if(f.website&&f.website.value)return;var btn=f.querySelector('button');btn.disabled=true;btn.textContent='Sending...';var nm=f.name.value,ct=f.contact.value,it=f.interest.value,ms=f.msg.value;var p=new URLSearchParams();p.append('name',nm);p.append('contact',ct);p.append('interest',it);p.append('msg',ms);p.append('source','whataisolves.com');function fb(){var body='Name: '+nm+'\nContact: '+ct+'\nInterested in: '+it+'\n\n'+ms;location.href='mailto:sam@coreaiagency.com?subject='+encodeURIComponent('Core AI Agency inquiry')+'&body='+encodeURIComponent(body)}fetch('https://script.google.com/macros/s/AKfycbyP6nWphpF0UFZDsxjtOY31dtNBf-PVkqalZP-odeGZCtgc-p2Vod3TI-GwGo2-srnD/exec',{method:'POST',mode:'no-cors',body:p}).then(function(){var d=document.createElement('p');d.style.cssText='font-size:18px;font-weight:600;line-height:1.5';d.textContent='Thanks'+(nm?', '+nm:'')+'. Sam got your message and will reach out shortly.';f.innerHTML='';f.appendChild(d);var c=document.createElement('p');c.textContent='Need him sooner? Call or text 208-278-6043.';f.appendChild(c);}).catch(function(){btn.disabled=false;btn.textContent='Send to Sam';fb()});});
 })();
 </script>
 <script>(function(){var e=document.getElementById("em");if(e){var a=e.dataset.u+"\u0040"+e.dataset.d;e.href="mailto:"+a;e.textContent=a;}})();</script>
