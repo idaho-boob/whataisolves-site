@@ -374,6 +374,9 @@ mark{background:linear-gradient(transparent 62%,rgba(212,170,70,.38) 62%)}
       <p class="lead">Tell us what you do. We'll show you an agent that sounds like it works for you.</p>
       <p style="margin-top:34px" class="eyebrow">Call or text</p>
       <a class="big" href="tel:+12082786043">208-283-2953</a>
+      <p style="margin-top:22px" class="eyebrow">Call our AI receptionist</p>
+      <a class="big" id="aiph" data-p="208,741,7915" href="#contact">Hear it answer</a>
+      <p style="font-size:15px;max-width:34ch;margin-top:6px">Call it any time. It's an AI, and it will tell you so.</p>
       <p style="margin-top:22px" class="eyebrow">Where</p><p style="font-size:18px;max-width:30ch">Meridian, Idaho. In person across the Treasure Valley, and by phone and Zoom anywhere in the US.</p>
       <p style="margin-top:22px" class="eyebrow">Email</p>
       <a class="big" id="em" data-u="sam" data-d="coreaiagency.com" href="#contact" style="font-size:clamp(20px,2.4vw,28px)">Email Sam</a>
@@ -554,5 +557,6 @@ $('#cform').addEventListener('submit',function(e){e.preventDefault();var f=e.tar
 </script>
 <script>(function(){var e=document.getElementById("em");if(e){var a=e.dataset.u+"\u0040"+e.dataset.d;e.href="mailto:"+a;e.textContent=a;}})();</script>
 <script>document.querySelectorAll(".sc-b").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();var w=b.parentNode,o=w.classList.contains("open");document.querySelectorAll(".sc.open").forEach(function(x){x.classList.remove("open")});if(!o)w.classList.add("open")})});document.addEventListener("click",function(e){if(!e.target.closest(".sc"))document.querySelectorAll(".sc.open").forEach(function(x){x.classList.remove("open")})});</script>
+<script>(function(){var a=document.getElementById('aiph');if(!a)return;var p=a.getAttribute('data-p').split(',');a.href='tel:+1'+p.join('');a.textContent='('+p[0]+') '+p[1]+'-'+p[2];})();</script>
 </body>
 </html>
